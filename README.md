@@ -1,5 +1,9 @@
 # Same Spot
 
+[Watch the 78-second demo with music](https://hibi89.github.io/PetFinder.my-AI-Fur-Good-2026-2027/Same-Spot-Score.mp4) · [Silent YouTube edition](https://youtu.be/K7AhIw6m0zU)
+
+The walkthrough uses the fictional Maple sample and an original instrumental generated with Sound. Both editions have the same on-screen explanations.
+
 **[Open the studio](https://hibi89.github.io/PetFinder.my-AI-Fur-Good-2026-2027/) · [Notebook](Same-Spot.ipynb) · [PetFinder.my AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good)**
 
 Which picture from today looks most like the day you brought your pet home? Same Spot ranks candidate portraits, lets you line up a pair and makes an adoption anniversary card. The download is free. Send a gift directly through PetFinder.my or opt in to a giving QR on the card.
