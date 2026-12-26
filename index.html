@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Same Spot — An adoption anniversary studio</title>
+<meta name="description" content="Pair an adoption-day photo with a new portrait, make a free keepsake, and support PetFinder.my directly. Photos stay on this device.">
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script src="./model.js" defer></script>
+<script src="./rank.js" defer></script>
+<script src="./give.js" defer></script>
+<script src="./studio.js" defer></script><script src="./editor.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 18 5-5 3 3 4-5 5 6"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 17V4M6 10l6-6 6 6M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 5v6h6M5 10a8 8 0 1 1 2 8"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/><circle cx="8" cy="11" r="1.3"/><circle cx="16" cy="11" r="1.3"/><path d="m10 15 2 1 2-1"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+</defs>
+</svg>
+<header>
+  <a href="./" class="logo" aria-label="Same Spot home"><img src="./mark.svg" width="38" height="38" alt="">Same Spot</a>
+  <nav><button id="about">How it works</button><button id="resetAll"><svg><use href="#reset"/></svg>Reset<span class="desktop">&nbsp;sample</span></button></nav>
+</header>
+<noscript>This browser-based card maker requires JavaScript.</noscript>
+<main>
+<section id="maker" class="grid" aria-label="Photo studio">
+ <div class="viewer">
+  <div class="print">
+   <div id="photo" class="pic">
+    <canvas id="duo" width="1024" height="1024" aria-label="Adoption photo on the left, recent photo on the right"></canvas>
+    <span class="label before">First day</span><span class="label after">Today</span>
+    <div id="seam"><span>‹&nbsp; ›</span></div>
+    <input id="slider" type="range" min="0" max="1000" value="500" aria-label="Amount of the first photo to reveal">
+   </div>
+   <div class="under"><span id="sample">Maple · AI sample</span><span id="hint">Drag the thread</span></div>
+  </div>
+  <div class="tools"><button id="viewMode">Side by side</button><span class="rule"></span>
+   <button id="align"><svg><use href="#fit"/></svg>Align eyes</button>
+   <button id="undoAlign" hidden>Undo</button>
+  </div>
+ </div>
+ <div class="controls">
+  <div class="kicker"><span class="stitch"></span>ADOPTION DAY STUDIO</div>
+  <h1>Same eyes.<br><em>Years apart.</em></h1>
+  <p class="lead">Find the photo that echoes their first day home. Make a keepsake and help another pet get there.</p>
+  <div class="uploads">
+   <button id="pickFirst"><svg><use href="#image"/></svg><span>First day<small>1 photo</small></span><svg><use href="#upload"/></svg></button>
+   <button id="pickRecent"><svg><use href="#image"/></svg><span>Today<small>1–12 photos</small></span><svg><use href="#upload"/></svg></button>
+   <input type="file" accept="image/jpeg,image/png,image/webp" hidden id="first">
+   <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden id="recent">
+  </div>
+  <div class="pairHead"><b id="listTitle">Best matches</b><button class="link" id="why">Why this order?</button></div>
+  <div id="strip" aria-label="Sorted recent photos"></div>
+  <div id="notice" role="status" aria-live="polite">Loading the example…</div>
+  <button id="make" class="primary" disabled>Make my keepsake<svg><use href="#right"/></svg></button>
+  <div class="private"><svg><use href="#lock"/></svg>Photos stay in this browser</div>
+ </div>
+</section>
+<section id="finish" class="grid" aria-label="Make a digital card" hidden>
+ <div class="cardSide"><canvas id="card" width="2000" height="2400" aria-label="Keepsake preview"></canvas><p>2000 × 2400 PNG · Made on this device</p></div>
+ <div class="controls">
+  <button class="link" id="back">← Back to photos</button>
+  <h2>Make it <em>yours.</em></h2>
+  <label>Pet’s name<input id="name" type="text" maxlength="28" placeholder="Your pet’s name"></label>
+  <div class="row">
+   <label>First day<input id="then" type="date"></label>
+   <label>Today<input id="now" type="date"></label>
+  </div>
+  <label>A note for the card<input id="note" type="text" maxlength="72" placeholder="Your favorite little ritual"></label>
+  <label class="check"><input type="checkbox" id="qr">Include a PetFinder.my donation QR on my card</label>
+  <p id="dateNotice" role="status"></p>
+  <button class="primary" id="save">Save free card <svg class="flip"><use href="#upload"/></svg></button>
+  <div class="give">
+   <div class="kicker">PASS IT ON &nbsp; / &nbsp; OPTIONAL</div>
+   <h3>Give another pet a first day</h3>
+   <p>Consider a one-time RM20 gift to PetFinder.my. Choose your amount and frequency on their site.</p>
+   <button id="donate">Donate at PetFinder.my <span>↗</span></button>
+   <small>Opens their official giving page. We take no cut, send no photos and cannot verify a gift.</small>
+  </div>
+ </div>
+</section>
+</main>
+<footer><span>Same Spot &nbsp; / &nbsp; IL LABS</span><button id="data">Model &amp; privacy</button><span class="desktop">Independent project · AI Fur Good</span></footer>
+<dialog id="info"><button class="close" aria-label="Close">×</button><div class="kicker">FIELD NOTES &nbsp; / &nbsp; SAME SPOT</div>
+ <h2>Behind the <em>pair</em></h2>
+ <h3>Choose two moments</h3><p>Use a centered first portrait and up to 12 recent photos of the same pet. Choose images you have permission to use. Select both sets to replace Maple’s fictional example. JPEG, PNG or WebP, up to 12 MB and 32 megapixels each.</p>
+ <h3>Find a visual echo</h3><p>On this device a small ranking model compares contrast and edges in five parts of each square crop. It learned from 900 simulated albums. The top pick is a suggestion. It cannot recognize a pet, detect eyes or infer its age.</p>
+ <div class="metric"><b>51.4% first pick</b><b>83.3% top three</b></div>
+ <p>On 360 held-out simulated albums of six candidates, against a geometric target. Center-only correlation picked 29.7% correctly. Real family photos can be very different.</p>
+ <h3>Adjust the result</h3><p>Tap another thumbnail if the background dominates. Maple’s front-facing example has four eye points marked by hand. For your own portraits, use Align eyes to mark both eyes in each photo. Use Side by side when eyes are hidden. The saved card pairs both views.</p>
+ <h3>Share on your terms</h3><p>Photos and notes stay in page memory. Save a PNG before leaving. Add the optional QR for family to scan. It contains only the official giving URL. PetFinder.my opens only when you follow a link. Same Spot has no advertising, trackers, donation counters or payment collection.</p>
+ <button id="done" class="primary">Back to the studio</button>
+</dialog>
+<dialog id="aligner">
+ <button class="close" aria-label="Close without changes">×</button>
+ <div class="kicker" id="stage">ALIGN EYES</div><h2 id="alignTitle">Mark both eyes</h2>
+ <p id="how">Tap the left eye, then the right as seen on screen.</p>
+ <canvas id="guide" width="700" height="700" tabindex="0" aria-label="Mark an eye with a click or use arrow keys and Enter"></canvas>
+ <div class="buttons"><button id="redo">Start over</button><button class="primary" disabled id="apply">Apply alignment</button></div>
+</dialog>
+</body></html>
+
