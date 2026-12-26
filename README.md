@@ -1,8 +1,8 @@
 # Same Spot
 
-[Watch the 78-second demo with music](https://hibi89.github.io/PetFinder.my-AI-Fur-Good-2026-2027/Same-Spot-Score.mp4) · [Silent YouTube edition](https://youtu.be/K7AhIw6m0zU)
+[Watch the 78-second English demo](https://hibi89.github.io/PetFinder.my-AI-Fur-Good-2026-2027/Same-Spot-EN.mp4) · [Music only](https://hibi89.github.io/PetFinder.my-AI-Fur-Good-2026-2027/Same-Spot-Score.mp4) · [Silent YouTube edition](https://youtu.be/K7AhIw6m0zU)
 
-The walkthrough uses the fictional Maple sample and an original instrumental generated with Sound. Both editions have the same on-screen explanations.
+The walkthrough uses the fictional Maple sample and an original instrumental generated with Sound. The English edition includes synthesized narration. All editions have the same on-screen explanations.
 
 **[Open the studio](https://hibi89.github.io/PetFinder.my-AI-Fur-Good-2026-2027/) · [Notebook](Same-Spot.ipynb) · [PetFinder.my AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good)**
 
